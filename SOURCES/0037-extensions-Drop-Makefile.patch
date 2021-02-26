@@ -1,0 +1,56 @@
+From 38f05e8c8f760f7a6736a959a568b4267bc81978 Mon Sep 17 00:00:00 2001
+From: Phil Sutter <phil@nwl.cc>
+Date: Tue, 19 Mar 2019 20:09:36 +0100
+Subject: [PATCH] extensions: Drop Makefile
+
+Sources contained in there are built from toplevel Makefile.am. This
+seems like a leftover from commit 131920089dc21 ("build: move to
+automake").
+
+Signed-off-by: Phil Sutter <phil@nwl.cc>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Phil Sutter <psutter@redhat.com>
+---
+ extensions/Makefile | 30 ------------------------------
+ 1 file changed, 30 deletions(-)
+ delete mode 100644 extensions/Makefile
+
+diff --git a/extensions/Makefile b/extensions/Makefile
+deleted file mode 100644
+index daa11fce36e5e..0000000000000
+--- a/extensions/Makefile
++++ /dev/null
+@@ -1,30 +0,0 @@
+-#! /usr/bin/make
+-
+-EXT_FUNC+=802_3 nat arp arpreply ip ip6 standard log redirect vlan mark_m mark \
+-          pkttype stp among limit ulog nflog string
+-EXT_TABLES+=filter nat broute
+-EXT_OBJS+=$(foreach T,$(EXT_FUNC), extensions/ebt_$(T).o)
+-EXT_OBJS+=$(foreach T,$(EXT_TABLES), extensions/ebtable_$(T).o)
+-EXT_LIBS+=$(foreach T,$(EXT_FUNC), extensions/libebt_$(T).so)
+-EXT_LIBS+=$(foreach T,$(EXT_TABLES), extensions/libebtable_$(T).so)
+-EXT_LIBSI+=$(foreach T,$(EXT_FUNC), -lebt_$(T))
+-EXT_LIBSI+=$(foreach T,$(EXT_TABLES), -lebtable_$(T))
+-
+-extensions/ebt_%.so: extensions/ebt_%.o
+-	$(CC) $(LDFLAGS) -shared -o $@ -lc $<
+-
+-extensions/libebt_%.so: extensions/ebt_%.so
+-	mv $< $@
+-
+-extensions/ebtable_%.so: extensions/ebtable_%.o
+-	$(CC) $(LDFLAGS) -shared -o $@ -lc $<
+-
+-extensions/libebtable_%.so: extensions/ebtable_%.so
+-	mv $< $@
+-
+-extensions/ebt_%.o: extensions/ebt_%.c include/ebtables_u.h
+-	$(CC) $(CFLAGS) $(CFLAGS_SH_LIB) $(PROGSPECS) -c -o $@ $< -I$(KERNEL_INCLUDES)
+-
+-extensions/ebtable_%.o: extensions/ebtable_%.c
+-	$(CC) $(CFLAGS) $(CFLAGS_SH_LIB) $(PROGSPECS) -c -o $@ $< -I$(KERNEL_INCLUDES)
+-
+-- 
+2.21.0
+

@@ -1,0 +1,36 @@
+From 822a5dcdfc473f129ea43c44175bc0da75a1be6c Mon Sep 17 00:00:00 2001
+From: Phil Sutter <phil@nwl.cc>
+Date: Tue, 12 Mar 2019 18:13:27 +0100
+Subject: [PATCH] Adjust .gitignore to renamed files
+
+Fixes: 6218f812d894f ("ebtables: legacy renaming")
+Signed-off-by: Phil Sutter <phil@nwl.cc>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Phil Sutter <psutter@redhat.com>
+---
+ .gitignore | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/.gitignore b/.gitignore
+index c1fae5463a355..9940c85762fa0 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -17,11 +17,11 @@ Makefile.in
+ /libtool
+ /stamp-h1
+ 
+-/ebtables
++/ebtables-legacy
+ /ebtables-config
+-/ebtables-restore
+-/ebtables-save
+-/ebtables.8
++/ebtables-legacy-restore
++/ebtables-legacy-save
++/ebtables-legacy.8
+ /ebtablesd
+ /ebtablesu
+ /static
+-- 
+2.21.0
+
