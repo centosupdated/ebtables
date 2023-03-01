@@ -2,7 +2,7 @@
 
 Name:			ebtables
 Version:		2.0.11
-Release:		9%{?dist}
+Release:		9%{?dist}.1
 Summary:		Ethernet Bridge frame table administration tool
 License:		GPLv2+
 URL:			http://ebtables.sourceforge.net/
@@ -170,6 +170,9 @@ manpfx=%{_mandir}/man8/ebtables
 %ghost %{_sysconfdir}/sysconfig/ebtables
 
 %changelog
+* Wed Mar 01 2023 Michel Alexandre Salim <salimma@centosproject.org> - 2.0.11-9.1
+- Rebuild to fix vendor tag
+
 * Tue Jan 26 2021 Eric Garver <egarver@redhat.com> - 2.0.11-9
 - avoid Provides: ebtables for newer RHEL/ELN builds
 
